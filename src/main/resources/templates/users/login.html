@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đăng nhập</title>
+    <style>
+        .login-card { max-width: 400px; margin: 2rem auto; }
+        .login-card .card-header { background: linear-gradient(90deg, #ffd400 0%, #facc00 100%); color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container py-5">
+        <div class="card login-card border-0 shadow">
+            <div class="card-header py-3">
+                <h5 class="mb-0">Đăng nhập</h5>
+            </div>
+            <div class="card-body p-4">
+                <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                    Tên đăng nhập hoặc mật khẩu không đúng.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-info" role="alert">
+                    Bạn đã đăng xuất.
+                </div>
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Tên đăng nhập</label>
+                        <input type="text" class="form-control" id="username" name="username" 
+                               required="required" autofocus="autofocus" placeholder="Nhập tên đăng nhập"/>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mật khẩu</label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               required="required" placeholder="Nhập mật khẩu"/>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember-me" name="remember-me"/>
+                        <label class="form-check-label" for="remember-me">Ghi nhớ đăng nhập</label>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold">Đăng nhập</button>
+                </form>
+                <hr/>
+                <p class="text-center mb-0 small">
+                    Chưa có tài khoản? <a th:href="@{/register}">Đăng ký</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

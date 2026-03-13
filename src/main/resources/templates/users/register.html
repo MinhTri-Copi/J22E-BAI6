@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Đăng ký</title>
+    <style>
+        .register-card { max-width: 480px; margin: 2rem auto; }
+        .register-card .card-header { background: linear-gradient(90deg, #ffd400 0%, #facc00 100%); color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container py-5">
+        <div class="card register-card border-0 shadow">
+            <div class="card-header py-3">
+                <h5 class="mb-0">Đăng ký tài khoản</h5>
+            </div>
+            <div class="card-body p-4">
+                <div th:if="${errors != null and !#lists.isEmpty(errors)}" class="alert alert-danger" role="alert">
+                    <ul class="mb-0">
+                        <li th:each="err : ${errors}" th:text="${err}"></li>
+                    </ul>
+                </div>
+                <form th:action="@{/register}" th:object="${user}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="username" th:field="*{username}" 
+                               placeholder="Tên đăng nhập" required="required"/>
+                        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="password" th:field="*{password}" 
+                               placeholder="Mật khẩu" required="required"/>
+                        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" th:field="*{email}" 
+                               placeholder="email@example.com" required="required"/>
+                        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Số điện thoại (10 số) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="phone" th:field="*{phone}" 
+                               placeholder="0912345678" maxlength="10" required="required"/>
+                        <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold">Đăng ký</button>
+                </form>
+                <hr/>
+                <p class="text-center mb-0 small">
+                    Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

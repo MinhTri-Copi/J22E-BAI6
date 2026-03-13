@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi-VN" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <title>Thanh toán đơn hàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .custom-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .checkout-header { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+        .checkout-title { font-size: 24px; font-weight: bold; color: #202b36; }
+        .checkout-subtitle { color: #637381; font-size: 14px; margin-bottom: 30px; }
+    </style>
+</head>
+<body class="bg-[#f4f6f8]">
+<div layout:fragment="content">
+    <div class="custom-container">
+        <!-- Header -->
+        <div class="checkout-header">
+            <i class="fa-regular fa-file-lines text-2xl text-red-500"></i>
+            <h1 class="checkout-title">Thanh toán đơn hàng</h1>
+        </div>
+        <p class="checkout-subtitle">Vui lòng điền thông tin để hoàn tất đặt hàng</p>
+
+        <form th:action="@{/order/submit}" method="post">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Left Column (User Info & Points) -->
+                <div class="flex-1 space-y-6">
+                    
+                    <!-- Customer Info Box -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="font-bold text-[#202b36] mb-5 flex items-center gap-2 uppercase text-sm">
+                            <i class="fa-solid fa-user text-purple-700"></i> THÔNG TIN NGƯỜI NHẬN
+                        </h2>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-[#202b36] mb-1">Họ và tên <span class="text-red-500">*</span></label>
+                            <input type="text" name="customerName" required placeholder="Họ và tên" class="w-full bg-[#f4f6f8] border border-transparent rounded-lg p-3 text-sm focus:bg-white focus:border-blue-500 outline-none transition-colors">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-[#202b36] mb-1">Số điện thoại <span class="text-red-500">*</span></label>
+                                <input type="tel" name="phone" required placeholder="Số điện thoại" class="w-full bg-[#f4f6f8] border border-transparent rounded-lg p-3 text-sm focus:bg-white focus:border-blue-500 outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#202b36] mb-1">Email</label>
+                                <input type="email" placeholder="Email (không bắt buộc)" class="w-full bg-[#f4f6f8] border border-transparent rounded-lg p-3 text-sm focus:bg-white focus:border-blue-500 outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-[#202b36] mb-1">Địa chỉ giao hàng <span class="text-red-500">*</span></label>
+                            <input type="text" name="address" required placeholder="Nhập địa chỉ giao hàng" class="w-full bg-[#f4f6f8] border border-transparent rounded-lg p-3 text-sm focus:bg-white focus:border-blue-500 outline-none transition-colors">
+                        </div>
+
+                        <button type="button" class="bg-[#fef4ba] text-[#d48806] text-xs font-bold px-3 py-1.5 rounded flex items-center gap-1 border border-[#fadb14]">
+                            <i class="fa-solid fa-gift"></i> Kiểm tra điểm tích lũy
+                        </button>
+                    </div>
+
+                    <!-- VIP Points Box -->
+                    <div class="bg-[#fffbe6] rounded-xl shadow-sm p-6 border border-[#ffe58f]">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="font-bold text-[#d48806] flex items-center gap-2">
+                                <i class="fa-solid fa-star"></i> Điểm tích lũy của bạn
+                            </h2>
+                            <span class="font-bold text-[#202b36] bg-white px-3 py-1 rounded-full text-sm border">4.399 điểm</span>
+                        </div>
+                        
+                        <div class="mb-2 text-sm text-[#637381]">Giá trị: <span class="text-[#d0021c] font-bold">439.900đ</span></div>
+                        
+                        <div class="flex gap-2 mb-3">
+                            <input type="number" value="0" min="0" max="4399" class="flex-1 border rounded-lg p-2 text-sm outline-none focus:border-[#d48806]">
+                            <button type="button" class="bg-[#8c5414] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#704310] transition-colors">Dùng hết</button>
+                            <button type="button" class="bg-[#8c5414] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#704310] transition-colors">Áp dụng</button>
+                        </div>
+                        
+                        <div class="text-[11px] text-[#8c8c8c]">
+                            <i class="fa-solid fa-lightbulb text-[#fadb14]"></i> Quy đổi: 100 điểm = 10,000đ | Bạn được tích: 1 điểm/10,000đ
+                        </div>
+                        
+                        <!-- Hidden input to pass to controller -->
+                        <input type="hidden" name="useVipPoints" value="false" id="useVipPointsInput">
+                    </div>
+
+                    <!-- Payment Methods (Added to match backend requirement) -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="font-bold text-[#202b36] mb-4 flex items-center gap-2 uppercase text-sm">
+                            <i class="fa-solid fa-credit-card text-blue-600"></i> HÌNH THỨC THANH TOÁN
+                        </h2>
+                        
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="paymentMethod" value="cash" checked class="w-4 h-4 text-blue-600">
+                                <span class="text-sm font-medium">Thanh toán tiền mặt khi nhận hàng</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="paymentMethod" value="transfer" class="w-4 h-4 text-blue-600">
+                                <span class="text-sm font-medium">Chuyển khoản ngân hàng</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Cart Summary) -->
+                <div class="w-full lg:w-[400px]">
+                    <div class="bg-white rounded-xl shadow-sm p-6 sticky top-4">
+                        <h2 class="font-bold text-[#202b36] mb-5 flex items-center gap-2 uppercase text-sm">
+                            <i class="fa-solid fa-cart-shopping text-gray-500"></i> ĐƠN HÀNG CỦA BẠN
+                        </h2>
+                        
+                        <!-- Item List -->
+                        <div class="space-y-4 mb-6 border-b pb-4">
+                            <div th:each="item : ${cartItems}" class="flex gap-3">
+                                <div class="w-16 h-16 border rounded p-1 flex-shrink-0">
+                                    <img th:src="@{'/images/' + ${item.product.image}}" alt="" class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-sm font-medium text-[#202b36] mb-1 line-clamp-2" th:text="${item.product.name}">MacBook Air</div>
+                                    <div class="text-xs text-[#637381] mb-1">Số lượng: <span th:text="${item.quantity}">1</span></div>
+                                    <div class="text-sm font-bold text-[#d0021c]" th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + 'đ'">25.990.000đ</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Calculations -->
+                        <div class="space-y-3 mb-6 border-b pb-4 text-sm" th:with="total=${#aggregates.sum(cartItems.![product.price * quantity])}">
+                            <div class="flex justify-between text-[#454f5b]">
+                                <span>Tạm tính</span>
+                                <span th:text="${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')} + 'đ'">25.990.000đ</span>
+                            </div>
+                            <div class="flex justify-between text-[#454f5b]">
+                                <span>Phí vận chuyển</span>
+                                <span class="text-[#00ab55] font-medium">Miễn phí</span>
+                            </div>
+                            <div class="flex justify-between text-[#454f5b]">
+                                <span>Điểm tích lũy dự kiến</span>
+                                <span class="text-[#d48806] font-medium" th:text="'+' + ${#numbers.formatDecimal(total / 10000, 0, 'COMMA', 0, 'POINT')} + ' điểm'">+2599 điểm</span>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="flex justify-between items-center mb-6" th:with="total=${#aggregates.sum(cartItems.![product.price * quantity])}">
+                            <span class="font-bold text-[#202b36] text-lg">Tổng cộng</span>
+                            <span class="font-bold text-[#d0021c] text-xl" th:text="${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')} + 'đ'">25.990.000đ</span>
+                        </div>
+                        
+                        <div class="bg-[#f0fdf4] text-[#00ab55] text-xs py-2 px-3 rounded text-center flex items-center justify-center gap-1 mb-4">
+                            <i class="fa-solid fa-lock"></i> Thông tin được bảo mật an toàn
+                        </div>
+
+                        <button type="submit" class="w-full bg-[#d0021c] hover:bg-[#a10216] text-white font-bold py-3 rounded-lg transition-colors uppercase">
+                            Hoàn Tất Đặt Hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
